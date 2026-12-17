@@ -42,24 +42,37 @@ int main(void) {
     }
     return 0;
 }` },
-    { name: 'number-triangles.c', content: `#include <stdio.h>
+    { name: 'left-triangle.c', content: `#include <stdio.h>
 
 int main(void) {
     int n, i, j;
     printf("Enter number of rows: ");
     if (scanf("%d", &n) != 1 || n <= 0) { printf("Invalid input.\\n"); return 1; }
-    printf("\\nLeft triangle:\\n");
     for (i = 1; i <= n; i++) {
         for (j = 1; j <= i; j++) printf("%d ", j);
         printf("\\n");
     }
-    printf("\\nRight triangle:\\n");
+    return 0;
+}` },
+    { name: 'right-triangle.c', content: `#include <stdio.h>
+
+int main(void) {
+    int n, i, j;
+    printf("Enter number of rows: ");
+    if (scanf("%d", &n) != 1 || n <= 0) { printf("Invalid input.\\n"); return 1; }
     for (i = 1; i <= n; i++) {
         for (j = 1; j <= n - i; j++) printf("  ");
         for (j = 1; j <= i; j++) printf("%d ", j);
         printf("\\n");
     }
-    printf("\\nDownward triangle:\\n");
+    return 0;
+}` },
+    { name: 'downward-triangle.c', content: `#include <stdio.h>
+
+int main(void) {
+    int n, i, j;
+    printf("Enter number of rows: ");
+    if (scanf("%d", &n) != 1 || n <= 0) { printf("Invalid input.\\n"); return 1; }
     for (i = n; i >= 1; i--) {
         for (j = 1; j <= i; j++) printf("%d ", j);
         printf("\\n");
@@ -132,10 +145,10 @@ int main(void) {
     }
     return 0;
 }` },
-    { name: 'array-and-matrix.c', content: `#include <stdio.h>
+    { name: 'array-largest-smallest.c', content: `#include <stdio.h>
 
 int main(void) {
-    int n, i, j, k, temp, largest, smallest;
+    int n, i, j, temp, largest, smallest;
     int a[100];
     printf("Enter number of elements: ");
     if (scanf("%d", &n) != 1 || n <= 0 || n > 100) { printf("Invalid input.\\n"); return 1; }
@@ -156,16 +169,31 @@ int main(void) {
     printf("Sorted array in ascending order: ");
     for (i = 0; i < n; i++) printf("%d ", a[i]);
     printf("\\n");
+    return 0;
+}` },
+    { name: 'matrix-addition.c', content: `#include <stdio.h>
 
-    int A[3][3], B[3][3], C[3][3], P[3][3];
-    printf("\\nEnter 3x3 matrix A:\\n");
+int main(void) {
+    int A[3][3], B[3][3], C[3][3], i, j;
+    printf("Enter 3x3 matrix A:\\n");
     for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) scanf("%d", &A[i][j]);
     printf("Enter 3x3 matrix B:\\n");
     for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) scanf("%d", &B[i][j]);
 
     for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) C[i][j] = A[i][j] + B[i][j];
+
     printf("\\nMatrix Addition (A + B):\\n");
     for (i = 0; i < 3; i++) { for (j = 0; j < 3; j++) printf("%d ", C[i][j]); printf("\\n"); }
+    return 0;
+}` },
+    { name: 'matrix-multiplication.c', content: `#include <stdio.h>
+
+int main(void) {
+    int A[3][3], B[3][3], P[3][3], i, j, k;
+    printf("Enter 3x3 matrix A:\\n");
+    for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) scanf("%d", &A[i][j]);
+    printf("Enter 3x3 matrix B:\\n");
+    for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) scanf("%d", &B[i][j]);
 
     for (i = 0; i < 3; i++)
         for (j = 0; j < 3; j++) {
@@ -211,7 +239,7 @@ int main(void) {
     printf("\\n");
     return 0;
 }` },
-    { name: 'factorial-fibonacci.c', content: `#include <stdio.h>
+    { name: 'factorial.c', content: `#include <stdio.h>
 
 long long factIter(int n) {
     long long r = 1;
@@ -220,31 +248,40 @@ long long factIter(int n) {
 }
 long long factRec(int n) { return n <= 1 ? 1 : n * factRec(n - 1); }
 
-void printFibIter(int n) {
+int main(void) {
+    int n;
+    printf("Enter a number: ");
+    if (scanf("%d", &n) != 1 || n < 0) { printf("Invalid input.\\n"); return 1; }
+    if (n > 20) { printf("Number too large (max 20 for exact factorial in long long).\\n"); return 1; }
+    printf("Factorial (iterative)  = %lld\\n", factIter(n));
+    printf("Factorial (recursive)  = %lld\\n", factRec(n));
+    return 0;
+}` },
+    { name: 'fibonacci.c', content: `#include <stdio.h>
+
+void printFibIter(int terms) {
     long long a = 0, b = 1;
     printf("Fibonacci (iterative): ");
-    for (int i = 0; i < n; i++) { printf("%lld ", a); long long t = a + b; a = b; b = t; }
+    for (int i = 0; i < terms; i++) { printf("%lld ", a); long long t = a + b; a = b; b = t; }
     printf("\\n");
 }
-void printFibRecHelper(long long a, long long b, int count) {
+void printFibRec(long long a, long long b, int count) {
     if (count == 0) return;
     printf("%lld ", a);
-    printFibRecHelper(b, a + b, count - 1);
+    printFibRec(b, a + b, count - 1);
 }
 long long fibRec(int n) { return n <= 1 ? n : fibRec(n - 1) + fibRec(n - 2); }
 
 int main(void) {
     int n;
-    printf("Enter a number n: ");
-    if (scanf("%d", &n) != 1 || n < 0) { printf("Invalid input.\\n"); return 1; }
-    if (n > 20) { printf("Number too large (max 20 for exact factorial/fibonacci in long long).\\n"); return 1; }
-    printf("Factorial (iterative)  = %lld\\n", factIter(n));
-    printf("Factorial (recursive)  = %lld\\n", factRec(n));
-    printFibIter(n + 1);
+    printf("Enter number of terms: ");
+    if (scanf("%d", &n) != 1 || n <= 0) { printf("Invalid input.\\n"); return 1; }
+    if (n > 25) { printf("Number too large (max 25).\\n"); return 1; }
+    printFibIter(n);
     printf("Fibonacci (recursive print): ");
-    printFibRecHelper(0, 1, n + 1);
+    printFibRec(0, 1, n);
     printf("\\n");
-    printf("Fibonacci term F(%d) by recursion = %lld\\n", n, fibRec(n));
+    printf("Fibonacci term F(%d) by recursion = %lld\\n", n - 1, fibRec(n - 1));
     return 0;
 }` },
     { name: 'swap-and-pointers.c', content: `#include <stdio.h>
@@ -595,6 +632,41 @@ int main(int argc, char *argv[]) {
           });
           localStorage.setItem(RENAME_KEY, '1');
           if (renamedAny) this.persist();
+        }
+      } catch (e) { /* storage unavailable */ }
+      // One-time split migration: combined practicals -> one simple file per program
+      try {
+        const SPLIT_KEY = 'vscodeClone.splitPracticalsV1';
+        if (!localStorage.getItem(SPLIT_KEY)) {
+          const SPLIT_GROUPS = [
+            { old: 'number-triangles.c', news: ['left-triangle.c', 'right-triangle.c', 'downward-triangle.c'] },
+            { old: 'array-and-matrix.c', news: ['array-largest-smallest.c', 'matrix-addition.c', 'matrix-multiplication.c'] },
+            { old: 'factorial-fibonacci.c', news: ['factorial.c', 'fibonacci.c'] }
+          ];
+          const contentOf = (nm) => { const p = PRACTICALS.find(x => x.name === nm); return p ? p.content : ''; };
+          let splitChanged = false;
+          SPLIT_GROUPS.forEach(group => {
+            const oldIdx = (this.root.children || []).findIndex(c => c.name === group.old);
+            if (oldIdx >= 0) {
+              const oldPath = this.root.name + '/' + group.old;
+              this.root.children.splice(oldIdx, 1);
+              const newNodes = group.news.map(nm => ({ name: nm, type: 'file', content: contentOf(nm) }));
+              this.root.children.splice(oldIdx, 0, ...newNodes);
+              delete this.savedContents[oldPath];
+              group.news.forEach(nm => { this.savedContents[this.root.name + '/' + nm] = contentOf(nm); });
+              if (this.selectedPath === oldPath) this.selectedPath = this.root.name + '/' + group.news[0];
+              splitChanged = true;
+            }
+            group.news.forEach(nm => {
+              if (!this.root.children.some(c => c.name === nm)) {
+                this.root.children.push({ name: nm, type: 'file', content: contentOf(nm) });
+                this.savedContents[this.root.name + '/' + nm] = contentOf(nm);
+                splitChanged = true;
+              }
+            });
+          });
+          localStorage.setItem(SPLIT_KEY, '1');
+          if (splitChanged) this.persist();
         }
       } catch (e) { /* storage unavailable */ }
       // One-time merge: add practical files if missing from an older saved workspace

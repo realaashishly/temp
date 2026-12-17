@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>half-diamond.c - c-practical - Visual Studio Code</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/vscode.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/editor.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <div id="vscode-shell" class="vscode-shell">
+    <header id="titlebar" class="titlebar" role="banner">
+      <div class="titlebar-left">
+        <div class="app-logo" title="Visual Studio Code">
+          <img src="assets/icons/vscode.svg" alt="VS Code" width="17" height="17" />
+        </div>
+        <nav class="menubar" id="menubar" aria-label="Application Menu">
+          <button class="menubar-item" data-menu="File" type="button">File</button>
+          <button class="menubar-item" data-menu="Edit" type="button">Edit</button>
+          <button class="menubar-item" data-menu="Selection" type="button">Selection</button>
+          <button class="menubar-item" data-menu="View" type="button">View</button>
+          <button class="menubar-item" data-menu="Go" type="button">Go</button>
+          <button class="menubar-item" data-menu="Run" type="button">Run</button>
+          <button class="menubar-item" data-menu="Terminal" type="button">Terminal</button>
+          <button class="menubar-item" data-menu="Help" type="button">Help</button>
+        </nav>
+      </div>
+
+      <div class="titlebar-center">
+        <div class="nav-arrows">
+          <button id="nav-back" class="icon-btn nav-btn disabled" type="button" data-tooltip="Go Back (Alt+Left)" aria-label="Go Back" disabled>
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M10.5 3.5L6 8L10.5 12.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.2 8H13.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+          </button>
+          <button id="nav-forward" class="icon-btn nav-btn disabled" type="button" data-tooltip="Go Forward (Alt+Right)" aria-label="Go Forward" disabled>
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M5.5 3.5L10 8L5.5 12.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.8 8H2.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <button id="command-center-btn" class="command-center" type="button" data-tooltip="Search files by name (Ctrl+P)">
+          <span class="command-center-left"><svg class="cc-search-icon" width="15" height="15" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.25"/><path d="M10.4 10.4L13.6 13.6" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg><span class="command-center-title">c-practical</span></span>
+          <span class="command-center-right">
+            <svg width="17" height="17" viewBox="0 0 16 16" fill="none"><path d="M3 4.2C3 3.54 3.54 3 4.2 3H9.5C10.16 3 10.7 3.54 10.7 4.2V8.8C10.7 9.46 10.16 10 9.5 10H6.3L4 12.1V10H4.2C3.54 10 3 9.46 3 8.8V4.2Z" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/><path d="M12.5 2V5M11 3.5H14" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/></svg>
+          </span>
+        </button>
+        <button id="command-center-dropdown" class="icon-btn command-center-drop-btn" type="button" data-tooltip="Show Commands (Ctrl+Shift+P)" aria-label="Command Center Options">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M4.5 6L8 9.5L11.5 6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button id="btn-command-code-icon" class="icon-btn title-extra-btn" type="button" data-tooltip="Go to Symbol / Code Actions" aria-label="Code Actions">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M5.5 4.5L2.5 8L5.5 11.5M10.5 4.5L13.5 8L10.5 11.5M8.8 3.5L7.2 12.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <div class="titlebar-right">
+        <div class="layout-controls">
+          <button id="btn-customize-layout" class="icon-btn" type="button" data-tooltip="Customize Layout..." aria-label="Customize Layout">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="2" y="2.5" width="12" height="11" rx="1.2" stroke="currentColor" stroke-width="1.15"/><path d="M6.5 2.5V13.5M6.5 9H14" stroke="currentColor" stroke-width="1.15"/></svg>
+          </button>
+          <button id="btn-toggle-sidebar" class="icon-btn" type="button" data-tooltip="Toggle Primary Side Bar (Ctrl+B)" aria-label="Toggle Primary Side Bar">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="2" y="2.5" width="12" height="11" rx="1.2" stroke="currentColor" stroke-width="1.15"/><rect x="2.5" y="3" width="4" height="10" fill="currentColor" opacity="0.85"/></svg>
+          </button>
+          <button id="btn-toggle-panel" class="icon-btn" type="button" data-tooltip="Toggle Panel (Ctrl+J)" aria-label="Toggle Panel">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="2" y="2.5" width="12" height="11" rx="1.2" stroke="currentColor" stroke-width="1.15"/><path d="M2 10H14" stroke="currentColor" stroke-width="1.15"/></svg>
+          </button>
+          <button id="btn-toggle-secondary" class="icon-btn" type="button" data-tooltip="Toggle Minimap" aria-label="Toggle Minimap">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="2" y="2.5" width="12" height="11" rx="1.2" stroke="currentColor" stroke-width="1.15"/><path d="M10.5 2.5V13.5" stroke="currentColor" stroke-width="1.15"/></svg>
+          </button>
+        </div>
+        <div class="window-controls">
+          <button id="win-minimize" class="win-btn" type="button" aria-label="Minimize" data-tooltip="Minimize">
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M1.5 6H10.5" stroke="currentColor" stroke-width="1.1"/></svg>
+          </button>
+          <button id="win-maximize" class="win-btn" type="button" aria-label="Maximize" data-tooltip="Maximize">
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><rect x="2" y="2" width="8" height="8" stroke="currentColor" stroke-width="1.1"/></svg>
+          </button>
+          <button id="win-close" class="win-btn win-close-btn" type="button" aria-label="Close" data-tooltip="Close">
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 2L10 10M10 2L2 10" stroke="currentColor" stroke-width="1.15"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div id="workbench" class="workbench">
+      <aside id="activitybar" class="activitybar" aria-label="Activity Bar">
+        <div class="activitybar-top">
+          <button class="activity-btn active" data-view="explorer" type="button" data-tooltip="Explorer (Ctrl+Shift+E)" aria-label="Explorer" aria-pressed="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M17.5 21H7.5C6.67 21 6 20.33 6 19.5V5.5C6 4.67 6.67 4 7.5 4H13.5L19 9.5V19.5C19 20.33 18.33 21 17.5 21Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/><path d="M13.5 4V9.5H19" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/><path d="M6 8.5H4.5C3.67 8.5 3 9.17 3 10V21.5C3 22.33 3.67 23 4.5 23H14.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>
+          </button>
+          <button class="activity-btn" data-view="search" type="button" data-tooltip="Search (Ctrl+Shift+F)" aria-label="Search" aria-pressed="false">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6" stroke="currentColor" stroke-width="1.4"/><path d="M15 15L20.5 20.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </button>
+          <button class="activity-btn" data-view="scm" type="button" data-tooltip="Source Control (Ctrl+Shift+G)" aria-label="Source Control" aria-pressed="false">
+            <svg width="24" height="24" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M14 5.5C14 4.121 12.879 3 11.5 3C10.121 3 9 4.121 9 5.5C9 6.682 9.826 7.669 10.93 7.928C10.744 8.546 10.177 9 9.5 9H6.5C5.935 9 5.419 9.195 5 9.512V4.949C6.14 4.717 7 3.707 7 2.5C7 1.121 5.879 0 4.5 0C3.121 0 2 1.121 2 2.5C2 3.708 2.86 4.717 4 4.949V11.05C2.86 11.282 2 12.292 2 13.499C2 14.878 3.121 15.999 4.5 15.999C5.879 15.999 7 14.878 7 13.499C7 12.317 6.174 11.33 5.07 11.071C5.256 10.453 5.823 9.999 6.5 9.999H9.5C10.723 9.999 11.74 9.115 11.954 7.953C13.116 7.738 14 6.723 14 5.5ZM3 2.5C3 1.673 3.673 1 4.5 1C5.327 1 6 1.673 6 2.5C6 3.327 5.327 4 4.5 4C3.673 4 3 3.327 3 2.5ZM6 13.5C6 14.327 5.327 15 4.5 15C3.673 15 3 14.327 3 13.5C3 12.673 3.673 12 4.5 12C5.327 12 6 12.673 6 13.5ZM11.5 7C10.673 7 10 6.327 10 5.5C10 4.673 10.673 4 11.5 4C12.327 4 13 4.673 13 5.5C13 6.327 12.327 7 11.5 7Z"/></svg>
+          </button>
+          <button class="activity-btn" data-view="debug" type="button" data-tooltip="Run and Debug (Ctrl+Shift+D)" aria-label="Run and Debug" aria-pressed="false">
+            <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M19.854 13.9605L13.2105 17.697C12.954 17.22 12.5505 16.8345 12.039 16.641L12.054 16.626L19.1175 12.6525C19.6275 12.366 19.6275 11.6325 19.1175 11.3445L7.11751 4.59599C6.61801 4.31399 6.00001 4.67549 6.00001 5.24999V10.5C5.46901 10.5 4.97401 10.6215 4.50001 10.791V5.24999C4.50001 3.52949 6.35251 2.44499 7.85251 3.28949L19.8525 10.0395C21.381 10.899 21.381 13.101 19.8525 13.962L19.854 13.9605ZM10.5 16.0605V18H11.25C11.664 18 12 18.336 12 18.75C12 19.164 11.664 19.5 11.25 19.5H10.5C10.5 20.076 10.3905 20.625 10.1925 21.132L11.781 22.7205C12.0735 23.013 12.0735 23.4885 11.781 23.781C11.634 23.928 11.442 24 11.25 24C11.058 24 10.866 23.9265 10.719 23.781L9.39151 22.4535C8.56651 23.4 7.35151 24.0015 6.00001 24.0015C4.64851 24.0015 3.43351 23.4015 2.60851 22.4535L1.28101 23.781C1.13401 23.928 0.942009 24 0.750009 24C0.558009 24 0.366009 23.9265 0.219009 23.781C-0.0734912 23.4885 -0.0734912 23.013 0.219009 22.7205L1.80751 21.132C1.60951 20.625 1.50001 20.076 1.50001 19.5H0.750009C0.336009 19.5 8.78423e-06 19.164 8.78423e-06 18.75C8.78423e-06 18.336 0.336009 18 0.750009 18H1.50001V16.0605L0.219009 14.7795C-0.0734912 14.487 -0.0734912 14.0115 0.219009 13.719C0.511509 13.4265 0.987009 13.4265 1.27951 13.719L2.56051 15H3.00001C3.00001 13.3455 4.34551 12 6.00001 12C7.65451 12 9.00001 13.3455 9.00001 15H9.43951L10.7205 13.719C11.013 13.4265 11.4885 13.4265 11.781 13.719C12.0735 14.0115 12.0735 14.487 11.781 14.7795L10.5 16.0605ZM4.50001 15H7.50001C7.50001 14.172 6.82801 13.5 6.00001 13.5C5.17201 13.5 4.50001 14.172 4.50001 15ZM9.00001 16.5H3.00001V19.5C3.00001 21.1545 4.34551 22.5 6.00001 22.5C7.65451 22.5 9.00001 21.1545 9.00001 19.5V16.5Z"/></svg>
+          </button>
+          <button class="activity-btn" data-view="extensions" type="button" data-tooltip="Extensions (Ctrl+Shift+X)" aria-label="Extensions" aria-pressed="false">
+            <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M23 7.21878C23 6.63842 22.7741 6.09232 22.3644 5.68323L18.3008 1.61583C17.4814 0.794722 16.0519 0.794722 15.2325 1.61583L12 4.85135V4.64974C12 3.4352 11.0134 2.44771 9.8 2.44771H3.2C1.98658 2.44771 1 3.4352 1 4.64974V20.798C1 22.0125 1.98658 23 3.2 23H19.3333C20.5468 23 21.5333 22.0125 21.5333 20.798V14.1919C21.5333 12.9773 20.5468 11.9898 19.3333 11.9898H19.1319L22.3644 8.75531C22.7741 8.34524 23 7.80012 23 7.21878ZM3.2 3.91573H9.8C10.2038 3.91573 10.5333 4.24457 10.5333 4.64974V11.9898H2.46667V4.64974C2.46667 4.24457 2.79618 3.91573 3.2 3.91573ZM2.46667 20.798V13.4579H10.5333V21.532H3.2C2.79618 21.532 2.46667 21.2022 2.46667 20.798ZM20.0667 14.1919V20.798C20.0667 21.2022 19.7372 21.532 19.3333 21.532H12V13.4579H19.3333C19.7372 13.4579 20.0667 13.7867 20.0667 14.1919ZM12 11.9898V9.58523L14.4024 11.9898H12ZM21.327 7.71595L17.2634 11.7833C16.9974 12.0495 16.5359 12.0495 16.269 11.7833L12.2053 7.71595C12.0724 7.58383 11.999 7.40669 11.999 7.21878C11.999 7.03087 12.0724 6.85471 12.2053 6.72161L16.269 2.65421C16.402 2.52111 16.578 2.44771 16.7657 2.44771C16.9534 2.44771 17.1294 2.52111 17.2624 2.65421L21.326 6.72161C21.459 6.85373 21.5324 7.03087 21.5324 7.21878C21.5324 7.40669 21.46 7.58285 21.327 7.71595Z"/></svg>
+          </button>
+        </div>
+        <div class="activitybar-bottom">
+          <button id="activity-accounts" class="activity-btn activity-avatar-btn" type="button" data-tooltip="Accounts" aria-label="Accounts">
+            <svg width="24" height="24" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M6 5C6 3.89543 6.89543 3 8 3C9.10457 3 10 3.89543 10 5C10 6.10457 9.10457 7 8 7C6.89543 7 6 6.10457 6 5ZM5.49998 8L10.5 8C11.3284 8 12 8.67157 12 9.5C12 10.6161 11.541 11.5103 10.7879 12.1148C10.0466 12.7098 9.05308 13 8 13C6.94692 13 5.95342 12.7098 5.21215 12.1148C4.45897 11.5103 4 10.6161 4 9.5C4 8.67161 4.67156 8 5.49998 8ZM8 0C3.58172 0 0 3.58172 0 8C0 12.4183 3.58172 16 8 16C12.4183 16 16 12.4183 16 8C16 3.58172 12.4183 0 8 0ZM1 8C1 4.13401 4.13401 1 8 1C11.866 1 15 4.13401 15 8C15 11.866 11.866 15 8 15C4.13401 15 1 11.866 1 8Z"/></svg>
+          </button>
+          <button id="activity-settings" class="activity-btn" type="button" data-tooltip="Manage" aria-label="Manage Settings">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.4"/><path d="M12 3.2V5.3M12 18.7V20.8M4.9 6.2L6.6 7.5M17.4 16.5L19.1 17.8M3.2 12H5.3M18.7 12H20.8M4.9 17.8L6.6 16.5M17.4 7.5L19.1 6.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </aside>
+
+      <aside id="sidebar" class="sidebar" aria-label="Primary Side Bar">
+        <div id="view-explorer" class="sidebar-view">
+          <div class="sidebar-header">
+            <span class="sidebar-title">Explorer</span>
+            <div class="sidebar-header-actions">
+              <button id="explorer-more-btn" class="icon-btn small-icon-btn" type="button" data-tooltip="Views and More Actions..." aria-label="More Actions">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="3.5" cy="8" r="1.1" fill="currentColor"/><circle cx="8" cy="8" r="1.1" fill="currentColor"/><circle cx="12.5" cy="8" r="1.1" fill="currentColor"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="explorer-section">
+            <div class="explorer-workspace-toolbar" id="explorer-workspace-toolbar">
+              <span class="explorer-toolbar-label">OPEN EDITORS / WORKSPACE</span>
+              <div class="explorer-toolbar-actions">
+                <button id="explorer-new-file-btn" class="icon-btn small-icon-btn" type="button" data-tooltip="New File..." aria-label="New File">
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M9 2H4.5C3.95 2 3.5 2.45 3.5 3V13C3.5 13.55 3.95 14 4.5 14H11.5C12.05 14 12.5 13.55 12.5 13V5.5L9 2Z" stroke="currentColor" stroke-width="1.15"/><path d="M9 2V5.5H12.5M6.5 9.5H9.5M8 8V11" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/></svg>
+                </button>
+                <button id="explorer-new-folder-btn" class="icon-btn small-icon-btn" type="button" data-tooltip="New Folder..." aria-label="New Folder">
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2 4C2 3.45 2.45 3 3 3H6.5L8 4.5H13C13.55 4.5 14 4.95 14 5.5V12C14 12.55 13.55 13 13 13H3C2.45 13 2 12.55 2 12V4Z" stroke="currentColor" stroke-width="1.15"/><path d="M6.5 8.8H9.5M8 7.3V10.3" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/></svg>
+                </button>
+                <button id="explorer-refresh-btn" class="icon-btn small-icon-btn" type="button" data-tooltip="Refresh Explorer" aria-label="Refresh Explorer">
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M13 8A5 5 0 1 1 11.4 4.3M12.5 2.5V5H10" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button id="explorer-collapse-btn" class="icon-btn small-icon-btn" type="button" data-tooltip="Collapse Folders in Explorer" aria-label="Collapse Folders">
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="3" y="3" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.15"/><path d="M5.5 8H10.5" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/></svg>
+                </button>
+              </div>
+            </div>
+            <div id="explorer-tree" class="explorer-tree" role="tree" tabindex="0" aria-label="Files Explorer"></div>
+          </div>
+
+          <div class="explorer-bottom-sections">
+            <div class="collapsible-section" id="section-outline">
+              <button class="collapsible-header" id="outline-header" type="button" aria-expanded="false">
+                <svg class="chevron-icon" width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Outline</span>
+              </button>
+              <div id="outline-body" class="collapsible-body hidden"></div>
+            </div>
+            <div class="collapsible-section" id="section-timeline">
+              <button class="collapsible-header" id="timeline-header" type="button" aria-expanded="false">
+                <svg class="chevron-icon" width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Timeline</span>
+              </button>
+              <div id="timeline-body" class="collapsible-body hidden"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="view-search" class="sidebar-view hidden">
+          <div class="sidebar-header"><span class="sidebar-title">Search</span></div>
+          <div class="sidebar-panel-content">
+            <div class="search-inputs">
+              <input id="search-input" class="vs-input" type="text" placeholder="Search" aria-label="Search across workspace" />
+              <input id="replace-input" class="vs-input" type="text" placeholder="Replace (Press Enter to Replace All)" aria-label="Replace in workspace" />
+            </div>
+            <div id="search-results-count" class="sidebar-meta-text">Type to search across c-practical</div>
+            <div id="search-results-list" class="search-results-list"></div>
+          </div>
+        </div>
+
+        <div id="view-scm" class="sidebar-view hidden">
+          <div class="sidebar-header"><span class="sidebar-title">Source Control</span></div>
+          <div class="sidebar-panel-content">
+            <input id="scm-commit-msg" class="vs-input" type="text" placeholder="Message (Ctrl+Enter to commit)" />
+            <button id="scm-commit-btn" class="vs-primary-btn" type="button">Commit</button>
+            <div class="scm-section-label">CHANGES</div>
+            <div id="scm-changes-list" class="scm-changes-list"></div>
+          </div>
+        </div>
+
+        <div id="view-debug" class="sidebar-view hidden">
+          <div class="sidebar-header"><span class="sidebar-title">Run and Debug</span></div>
+          <div class="sidebar-panel-content">
+            <button id="debug-run-btn" class="vs-primary-btn" type="button">Run and Compile C File (F5)</button>
+            <p class="sidebar-meta-text">Uses the integrated gcc simulator and interactive stdin/stdout terminal for <strong>1.c</strong> or the active C file.</p>
+          </div>
+        </div>
+
+        <div id="view-extensions" class="sidebar-view hidden">
+          <div class="sidebar-header"><span class="sidebar-title">Extensions</span></div>
+          <div class="sidebar-panel-content">
+            <input id="extensions-search-input" class="vs-input" type="text" placeholder="Search Extensions in Marketplace" />
+            <div id="extensions-list" class="extensions-list"></div>
+          </div>
+        </div>
+      </aside>
+
+      <div id="sidebar-resizer" class="resizer-vertical" role="separator" aria-orientation="vertical"></div>
+
+      <main id="editor-column" class="editor-column">
+        <div id="editor-tabs-bar" class="editor-tabs-bar">
+          <div id="tabs-list" class="tabs-list" role="tablist"></div>
+          <div class="tabs-actions">
+            <button id="btn-run-editor" class="icon-btn tab-action-btn" type="button" data-tooltip="Run C Code (F5)" aria-label="Run C Code">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 3.5L12.5 8L5 12.5V3.5Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+              <svg width="10" height="10" viewBox="0 0 16 16" fill="none"><path d="M4.5 6L8 9.5L11.5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button id="btn-editor-settings" class="icon-btn tab-action-btn" type="button" data-tooltip="Configure Editor Settings" aria-label="Editor Settings">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="2.2" stroke="currentColor" stroke-width="1.15"/><path d="M13 8.9L14 8L13 7.1L13.2 5.8L11.9 5.4L11.2 4.2L9.9 4.5L9 3.5H7L6.1 4.5L4.8 4.2L4.1 5.4L2.8 5.8L3 7.1L2 8L3 8.9L2.8 10.2L4.1 10.6L4.8 11.8L6.1 11.5L7 12.5H9L9.9 11.5L11.2 11.8L11.9 10.6L13.2 10.2L13 8.9Z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>
+            </button>
+            <button id="btn-split-editor" class="icon-btn tab-action-btn" type="button" data-tooltip="New File in Workspace" aria-label="New File">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2.2" y="2.8" width="11.6" height="10.4" rx="1" stroke="currentColor" stroke-width="1.15"/><path d="M8 2.8V13.2" stroke="currentColor" stroke-width="1.15"/></svg>
+            </button>
+            <button id="btn-editor-more" class="icon-btn tab-action-btn" type="button" data-tooltip="More Actions..." aria-label="Editor More Actions">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="3.5" cy="8" r="1.1" fill="currentColor"/><circle cx="8" cy="8" r="1.1" fill="currentColor"/><circle cx="12.5" cy="8" r="1.1" fill="currentColor"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="breadcrumb-bar" class="breadcrumb-bar" aria-label="Breadcrumbs"></div>
+
+        <div id="editor-stage" class="editor-stage">
+          <div id="monaco-editor-mount" class="monaco-editor-mount"></div>
+          <div id="welcome-view" class="welcome-view hidden"></div>
+          <div id="empty-editor-view" class="empty-editor-view hidden">
+            <img src="assets/icons/vscode.svg" alt="" width="110" height="110" class="watermark-logo" />
+            <div class="watermark-shortcuts">
+              <div><span>Show All Commands</span><span><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>P</kbd></span></div>
+              <div><span>Go to File</span><span><kbd>Ctrl</kbd><kbd>P</kbd></span></div>
+              <div><span>Find in Files</span><span><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>F</kbd></span></div>
+              <div><span>Toggle Terminal</span><span><kbd>Ctrl</kbd><kbd>`</kbd></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-resizer" class="resizer-horizontal hidden" role="separator" aria-orientation="horizontal"></div>
+        <section id="bottom-panel" class="bottom-panel hidden" aria-label="Bottom Panel">
+          <div class="panel-header">
+            <div class="panel-tabs" role="tablist">
+              <button class="panel-tab" data-panel="problems" type="button">PROBLEMS <span id="problems-badge" class="panel-badge hidden">0</span></button>
+              <button class="panel-tab" data-panel="output" type="button">OUTPUT</button>
+              <button class="panel-tab" data-panel="debug" type="button">DEBUG CONSOLE</button>
+              <button class="panel-tab active" data-panel="terminal" type="button">TERMINAL</button>
+              <button class="panel-tab" data-panel="ports" type="button">PORTS</button>
+            </div>
+            <div class="panel-actions">
+              <button id="btn-panel-new-terminal" class="icon-btn small-icon-btn" type="button" data-tooltip="New Terminal" aria-label="New Terminal">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 3.5V12.5M3.5 8H12.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+              </button>
+              <button id="btn-panel-clear" class="icon-btn small-icon-btn" type="button" data-tooltip="Clear Terminal" aria-label="Clear Terminal">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 4.5H13M6 4.5V3H10V4.5M5 4.5L5.5 13H10.5L11 4.5" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button id="btn-panel-maximize" class="icon-btn small-icon-btn" type="button" data-tooltip="Maximize Panel Size" aria-label="Maximize Panel">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4.5 9.5L8 6L11.5 9.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button id="btn-panel-close" class="icon-btn small-icon-btn" type="button" data-tooltip="Close Panel" aria-label="Close Panel">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4.5 4.5L11.5 11.5M11.5 4.5L4.5 11.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div id="panel-problems" class="panel-pane hidden"></div>
+            <div id="panel-output" class="panel-pane hidden mono-output"></div>
+            <div id="panel-debug-console" class="panel-pane hidden mono-output">Debug console ready. Press F5 to run the active C program.</div>
+            <div id="panel-terminal" class="panel-pane terminal-pane">
+              <div id="terminal-output" class="terminal-output"></div>
+              <div id="terminal-input-row" class="terminal-input-row">
+                <span id="terminal-prompt" class="terminal-prompt">PS C:\c-practical&gt; </span>
+                <input id="terminal-input" class="terminal-input" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal Input" />
+              </div>
+            </div>
+            <div id="panel-ports" class="panel-pane hidden panel-empty-msg">No forwarded ports.</div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer id="statusbar" class="statusbar" role="contentinfo">
+      <div class="statusbar-left">
+        <button id="status-remote" class="status-item status-remote" type="button" data-tooltip="Open a Remote Window">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3.5 5L6.8 8L3.5 11M12.5 5L9.2 8L12.5 11" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button id="status-problems" class="status-item" type="button" data-tooltip="No Problems">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.15"/><path d="M5.8 5.8L10.2 10.2M10.2 5.8L5.8 10.2" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/></svg>
+          <span id="status-error-count">0</span>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" style="margin-left:3px;"><path d="M8 2.8L13.8 13H2.2L8 2.8Z" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/><path d="M8 6.5V9.5M8 11.2V11.6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          <span id="status-warning-count">0</span>
+        </button>
+      </div>
+
+      <div class="statusbar-right">
+        <button id="status-cursor" class="status-item" type="button" data-tooltip="Go to Line/Column (Ctrl+G)">Ln 23, Col 2</button>
+        <button id="status-indent" class="status-item" type="button" data-tooltip="Select Indentation">Spaces: 4</button>
+        <button id="status-encoding" class="status-item" type="button" data-tooltip="Select Encoding">UTF-8</button>
+        <button id="status-eol" class="status-item" type="button" data-tooltip="Select End of Line Sequence">CRLF</button>
+        <button id="status-language" class="status-item" type="button" data-tooltip="Select Language Mode">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M5.2 3.2C4.1 3.2 3.6 3.9 3.6 4.9V6.5C3.6 7.2 3.1 7.8 2.4 8C3.1 8.2 3.6 8.8 3.6 9.5V11.1C3.6 12.1 4.1 12.8 5.2 12.8M10.8 3.2C11.9 3.2 12.4 3.9 12.4 4.9V6.5C12.4 7.2 12.9 7.8 13.6 8C12.9 8.2 12.4 8.8 12.4 9.5V11.1C12.4 12.1 11.9 12.8 10.8 12.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="status-language-label">C</span>
+        </button>
+        <button id="status-copilot" class="status-item" type="button" data-tooltip="C/C++ IntelliSense &amp; Copilot Ready">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="5.5" cy="5.5" r="2" stroke="currentColor" stroke-width="1.15"/><path d="M2.2 12.5C2.5 10.5 3.8 9.5 5.5 9.5C7.2 9.5 8.5 10.5 8.8 12.5" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/><circle cx="11.2" cy="6.2" r="1.6" stroke="currentColor" stroke-width="1.15"/><path d="M9.5 12.5C9.8 10.9 10.6 10.1 11.8 10.1C13 10.1 13.8 10.9 14 12.5" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/></svg>
+        </button>
+        <button id="status-win32" class="status-item" type="button" data-tooltip="C/C++ Configuration: Win32">Win32</button>
+        <button id="status-notifications" class="status-item" type="button" data-tooltip="Notifications">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4.2 6.8C4.2 4.6 5.8 3 8 3C10.2 3 11.8 4.6 11.8 6.8V10.2L13 11.8H3L4.2 10.2V6.8Z" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/><path d="M6.8 12.4C7 13.1 7.5 13.5 8 13.5C8.5 13.5 9 13.1 9.2 12.4" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <div id="menu-dropdown" class="vs-dropdown hidden" role="menu"></div>
+  <div id="context-menu" class="vs-dropdown hidden" role="menu"></div>
+
+  <div id="command-palette-overlay" class="command-palette-overlay hidden">
+    <div class="command-palette" role="dialog" aria-label="Command Palette">
+      <input id="command-palette-input" class="command-palette-input" type="text" placeholder="Search files by name (type '>' for commands, ':' for line)" autocomplete="off" spellcheck="false" />
+      <div id="command-palette-list" class="command-palette-list"></div>
+    </div>
+  </div>
+
+  <div id="notifications-popup" class="notifications-popup hidden">
+    <div class="notifications-header">
+      <span>NOTIFICATIONS</span>
+      <button id="btn-clear-notifications" class="icon-btn small-icon-btn" type="button" title="Clear All">Clear</button>
+    </div>
+    <div id="notifications-body" class="notifications-body">
+      <div class="notif-empty">No new notifications</div>
+    </div>
+  </div>
+
+  <div id="window-restore-banner" class="window-restore-banner hidden">
+    <span>Visual Studio Code (Minimized)</span>
+    <button id="win-restore-btn" class="vs-primary-btn" type="button">Restore Window</button>
+  </div>
+
+  <div id="vs-tooltip" class="vs-tooltip hidden" role="tooltip"></div>
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
+  <script src="js/explorer.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/terminal.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

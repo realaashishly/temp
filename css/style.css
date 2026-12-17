@@ -1,0 +1,175 @@
+:root {
+  --bg-chrome: #191a1b;
+  --bg-editor: #121314;
+  --bg-tabbar: #202122;
+  --bg-hover: #2a2b2c;
+  --bg-selected: #2c2d2e;
+  --bg-activity-active: #313233;
+  --border-panel: #242526;
+  --border-command: #2e3031;
+  --border-menu: #333537;
+  --text-primary: #cccccc;
+  --text-bright: #ededed;
+  --text-muted: #8c8c8c;
+  --accent-blue: #0078d4;
+  --titlebar-height: clamp(44px, 5.4vh, 52px);
+  --outer-pad: 4px;
+  --activitybar-width: clamp(46px, 2.85vw, 54px);
+  --sidebar-width: clamp(220px, 19.55vw, 375px);
+  --tabbar-height: clamp(42px, 5vh, 48px);
+  --breadcrumb-height: 29px;
+  --statusbar-height: 25px;
+  --command-width: min(729px, 38vw);
+  --panel-height: 210px;
+  --font-ui: 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: Consolas, 'Cascadia Mono', 'JetBrains Mono', 'Courier New', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  background-color: var(--bg-chrome); color: var(--text-primary);
+  font-family: var(--font-ui); font-size: 13px; line-height: 1.4;
+  user-select: none; -webkit-font-smoothing: antialiased;
+}
+button { background: none; border: none; color: inherit; font: inherit; cursor: pointer; outline: none; }
+button:focus-visible, input:focus-visible { outline: 1px solid var(--accent-blue); outline-offset: -1px; }
+.hidden { display: none !important; }
+
+.vscode-shell {
+  display: flex; flex-direction: column;
+  width: 100vw; height: 100vh;
+  background-color: var(--bg-chrome);
+  overflow: hidden;
+}
+.vscode-shell.window-minimized { display: none; }
+.vscode-shell.restored-mode {
+  width: calc(100vw - 160px); height: calc(100vh - 90px);
+  margin: 45px auto 0;
+  border: 1px solid #353638; border-radius: 6px;
+  box-shadow: 0 12px 36px rgba(0,0,0,0.65);
+}
+
+/* Title bar */
+.titlebar {
+  height: var(--titlebar-height); min-height: var(--titlebar-height);
+  background-color: var(--bg-chrome);
+  display: flex; align-items: center; justify-content: space-between;
+  padding-left: 10px; flex-shrink: 0; position: relative; z-index: 50;
+}
+.titlebar-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.app-logo { display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; margin-right: 4px; flex-shrink: 0; }
+.app-logo img { width: 22px; height: 22px; }
+.menubar { display: flex; align-items: center; gap: 1px; }
+.menubar-item {
+  height: 32px; padding: 0 10px; border-radius: 4px; font-size: 15px;
+  color: var(--text-muted); display: inline-flex; align-items: center;
+  transition: background-color .1s, color .1s; white-space: nowrap;
+}
+.menubar-item:hover, .menubar-item.open { background-color: var(--bg-hover); color: var(--text-primary); }
+
+.titlebar-center { display: flex; align-items: center; justify-content: center; gap: 8px; flex: 1; min-width: 0; padding: 0 12px; }
+.nav-arrows { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
+.icon-btn {
+  width: 30px; height: 30px; border-radius: 5px; color: var(--text-muted);
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background-color .1s, color .1s; flex-shrink: 0; background: none; border: none; cursor: pointer;
+}
+.icon-btn:hover:not(:disabled) { background-color: var(--bg-hover); color: var(--text-primary); }
+.icon-btn:disabled, .icon-btn.disabled { color: #555555; cursor: default; }
+.small-icon-btn { width: 22px; height: 22px; }
+
+.command-center {
+  width: var(--command-width); min-width: 150px; height: clamp(32px, 3.8vh, 38px);
+  border-radius: 6px; border: 1px solid var(--border-command);
+  background-color: var(--bg-chrome);
+  display: flex; align-items: center; justify-content: flex-start; overflow: hidden;
+  transition: background-color .12s, border-color .12s; padding: 0 8px; position: relative;
+}
+.command-center:hover { background-color: #202122; border-color: #3a3c3e; }
+.command-center-left { display: flex; align-items: center; gap: 6px; overflow: hidden; }
+.command-center-title { color: var(--text-secondary, #bfbfbf); font-size: 14.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.command-center-right { display: flex; align-items: center; color: var(--text-muted); position: absolute; right: 8px; }
+
+.titlebar-right { display: flex; align-items: center; height: 100%; flex-shrink: 0; }
+.layout-controls { display: flex; align-items: center; gap: 3px; padding-right: 12px; }
+.titlebar-center svg, .layout-controls svg { width: 19px; height: 19px; }
+.window-controls { display: flex; align-items: stretch; height: 100%; }
+.win-btn {
+  width: 52px; height: 100%; display: inline-flex; align-items: center; justify-content: center;
+  color: var(--text-muted); transition: background-color .1s, color .1s; background: none; border: none; cursor: pointer;
+}
+.win-btn svg { width: 13px; height: 13px; }
+.win-btn:hover { background-color: var(--bg-hover); color: var(--text-bright); }
+.win-btn.win-close-btn:hover { background-color: #e81123; color: #fff; }
+
+/* Workbench */
+.workbench { flex: 1; display: flex; min-height: 0; padding: 0 4px 3px 5px; background-color: var(--bg-chrome); overflow: hidden; }
+
+/* Activity bar */
+.activitybar {
+  width: var(--activitybar-width); min-width: var(--activitybar-width);
+  background-color: var(--bg-chrome);
+  border: 1px solid var(--border-panel); border-radius: 5px;
+  display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+  padding: 4px 0; flex-shrink: 0; z-index: 10;
+}
+.activitybar-top, .activitybar-bottom { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
+.activity-btn {
+  width: 38px; height: 38px; border-radius: 6px; display: flex; align-items: center; justify-content: center;
+  color: #7c7d7e; position: relative; transition: background-color .1s, color .1s; background: none; border: none; cursor: pointer;
+}
+.activity-btn:hover { color: var(--text-primary); }
+.activity-btn.active { background-color: var(--bg-activity-active); color: var(--text-bright); }
+.activity-btn.active::before {
+  content: ''; position: absolute; left: -4px; top: 8px; bottom: 8px; width: 2px; border-radius: 1px; background-color: transparent;
+}
+.profile-avatar { border-radius: 50%; display: block; }
+.activity-btn svg { width: 26px; height: 26px; }
+
+/* Sidebar */
+.sidebar {
+  width: var(--sidebar-width); min-width: 170px; max-width: 580px;
+  background-color: var(--bg-chrome);
+  border: 1px solid var(--border-panel); border-radius: 5px; margin-left: -1px;
+  display: flex; flex-direction: column; overflow: hidden; flex-shrink: 0;
+}
+.sidebar.collapsed { display: none; }
+.resizer-vertical { width: 5px; flex-shrink: 0; cursor: col-resize; background: transparent; transition: background-color .15s; }
+.resizer-vertical:hover, .resizer-vertical.dragging { background-color: var(--accent-blue); }
+.resizer-vertical.collapsed { display: none; }
+
+.editor-column { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden; margin-left: 5px; }
+
+/* Status bar */
+.statusbar {
+  height: var(--statusbar-height); min-height: var(--statusbar-height);
+  background-color: var(--bg-chrome);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 8px 0 12px; font-size: 12px; color: var(--text-muted); flex-shrink: 0; z-index: 40;
+}
+.statusbar-left, .statusbar-right { display: flex; align-items: center; height: 100%; }
+.statusbar-left { gap: 8px; }
+.statusbar-right { gap: 6px; }
+.status-item {
+  height: 20px; padding: 0 6px; border-radius: 3px; display: inline-flex; align-items: center; gap: 4px;
+  color: var(--text-muted); font-size: 12px; white-space: nowrap; transition: background-color .1s, color .1s;
+  background: none; border: none; cursor: pointer; font-family: inherit;
+}
+.status-item:hover { background-color: var(--bg-hover); color: var(--text-primary); }
+.status-remote { padding: 0 6px; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(121,121,121,0.35); }
+::-webkit-scrollbar-thumb:hover { background: rgba(121,121,121,0.55); }
+
+@media (max-width: 1024px) {
+  .menubar-item { padding: 0 5px; font-size: 12px; }
+  .command-center { width: 240px; }
+  .layout-controls { padding-right: 4px; }
+  #status-encoding, #status-win32 { display: none; }
+}
+@media (max-width: 780px) {
+  .nav-arrows, #btn-command-code-icon { display: none; }
+  .command-center { width: 150px; }
+}
